@@ -12,7 +12,7 @@ export default function AdminLoginPage() {
         <h1 className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-xl font-semibold text-transparent">
           Admin Sign In
         </h1>
-        <p className="mt-1 text-sm text-gray-500">Enter the admin password to view leads.</p>
+        <p className="mt-1 text-sm text-gray-500">Sign in with your admin credentials to view leads.</p>
         <div className="mt-6">
           <LoginForm />
         </div>

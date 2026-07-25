@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { ADMIN_SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
+import { ADMIN_SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isLoggedIn = isValidSessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
+  const isLoggedIn = Boolean(verifySessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value));
 
-  if (pathname === "/admin/login") {
+  if (pathname === "/login") {
     if (isLoggedIn) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
@@ -14,12 +14,12 @@ export function proxy(request: NextRequest) {
   }
 
   if (!isLoggedIn) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/login"],
 };
