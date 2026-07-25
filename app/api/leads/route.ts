@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Lead, { serializeLead } from "@/models/Lead";
 import { hasErrors, validateLeadForm } from "@/lib/validation";
-import { isAdminAuthenticated } from "@/lib/adminSession";
+import { getAdminSession } from "@/lib/adminSession";
 
 /** Public: create a lead from the landing page form. */
 export async function POST(request: Request) {
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
 
 /** Admin only: list all leads, newest first. */
 export async function GET() {
-  if (!(await isAdminAuthenticated())) {
+  if (!(await getAdminSession())) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

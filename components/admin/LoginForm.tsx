@@ -2,10 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { fieldClassName } from "@/components/FormField";
+import FormField, { fieldClassName } from "@/components/FormField";
 
 export default function LoginForm() {
   const router = useRouter();
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -20,7 +21,7 @@ export default function LoginForm() {
       const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
       });
 
       if (!response.ok) {
@@ -40,9 +41,24 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <FormField label="Email" htmlFor="email" error={undefined}>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          autoFocus
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={Boolean(error)}
+          className={fieldClassName(Boolean(error))}
+          placeholder="admin@leaddeskmini.com"
+        />
+      </FormField>
+
       <div>
         <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-          Admin password
+          Password
         </label>
         <div className="relative mt-1.5">
           <input
@@ -50,7 +66,6 @@ export default function LoginForm() {
             name="password"
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
-            autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             aria-invalid={Boolean(error)}
@@ -74,7 +89,11 @@ export default function LoginForm() {
         </p>
       )}
 
-      <button type="submit" disabled={submitting || !password} className="glass-button-primary w-full">
+      <button
+        type="submit"
+        disabled={submitting || !email || !password}
+        className="glass-button-primary w-full"
+      >
         {submitting ? "Signing in…" : "Sign in"}
       </button>
     </form>

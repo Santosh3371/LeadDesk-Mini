@@ -42,7 +42,7 @@ export default function EntryGate({ children }: EntryGateProps) {
             <button type="button" onClick={() => setStage("visitor")} className="glass-button-primary w-full">
               User
             </button>
-            <Link href="/admin" className="glass-button-secondary block w-full">
+            <Link href="/login" className="glass-button-secondary block w-full">
               Admin
             </Link>
           </div>

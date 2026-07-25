@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/db";
 import Lead, { serializeLead } from "@/models/Lead";
-import { isAdminAuthenticated } from "@/lib/adminSession";
+import { getAdminSession } from "@/lib/adminSession";
 import { LEAD_STATUSES } from "@/types/lead";
 
 /** Admin only: update a lead's status. */
@@ -10,7 +10,7 @@ export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!(await isAdminAuthenticated())) {
+  if (!(await getAdminSession())) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

@@ -12,7 +12,7 @@ export default function LogoutButton() {
     try {
       await fetch("/api/admin/logout", { method: "POST" });
     } finally {
-      router.push("/admin/login");
+      router.push("/login");
       router.refresh();
     }
   }
