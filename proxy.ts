@@ -7,9 +7,6 @@ export function proxy(request: NextRequest) {
   const isLoggedIn = Boolean(verifySessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value));
 
   if (pathname === "/login") {
-    if (isLoggedIn) {
-      return NextResponse.redirect(new URL("/admin", request.url));
-    }
     return NextResponse.next();
   }
 
