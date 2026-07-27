@@ -51,5 +51,18 @@ export default function EntryGate({ children }: EntryGateProps) {
     );
   }
 
-  return <>{children}</>;
+  return (
+    <div className="flex min-h-full flex-1 flex-col">
+      <div className="px-4 pt-4 sm:px-6">
+        <button
+          type="button"
+          onClick={() => setStage("choice")}
+          className="glass-button-secondary inline-flex items-center gap-1 px-4 py-2 text-sm"
+        >
+          ← Go back
+        </button>
+      </div>
+      <div className="flex flex-1 flex-col">{children}</div>
+    </div>
+  );
 }
